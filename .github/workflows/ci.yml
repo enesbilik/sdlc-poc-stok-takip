@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Bağımlılıklar
+        run: npm install --no-audit --no-fund
+      - name: Testler
+        run: npm test
+      - name: Lint
+        run: npm run lint
+        continue-on-error: true
+      - name: Bağımlılık taraması
+        run: npm audit --audit-level=high
+        continue-on-error: true

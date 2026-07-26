@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>POC</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+  h1 { font-size: 1.4rem; }
+  .kutu { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-top: 16px; }
+  code { background: #f4f4f4; padding: 2px 5px; border-radius: 4px; }
+</style>
+<h1>POC ayakta</h1>
+<p>Bu sayfa şablondan geliyor. Arayüzü SDLC orkestratörü bu dosyanın üstüne yazacak.</p>
+<div class="kutu">
+  <strong>Sağlık:</strong> <span id="durum">kontrol ediliyor...</span>
+</div>
+<script type="module">
+  const c = await fetch("/api/saglik").then((r) => r.json()).catch(() => null);
+  document.getElementById("durum").textContent = c ? `${c.durum} (${c.veritabani})` : "ulaşılamadı";
+</script>

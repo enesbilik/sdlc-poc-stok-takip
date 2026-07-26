@@ -1,0 +1,10 @@
+# POC'u yerelde ayağa kaldırmak için. Canlıda aynı kod Vercel'de serverless koşuyor.
+services:
+  poc:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATABASE_URL=${DATABASE_URL:-}
+      - ORKESTRATOR_HATA_URL=${ORKESTRATOR_HATA_URL:-}
