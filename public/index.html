@@ -81,23 +81,51 @@
     for (const urun of urunler) {
       const satir = document.createElement("tr");
       const kritikMi = kritikIdler.has(urun.id);
-      satir.innerHTML = `
-        <td class="${kritikMi ? "uyari" : ""}">${urun.ad}${kritikMi ? " ⚠️" : ""}</td>
-        <td>${urun.adet}</td>
-        <td>${urun.kritik_esik}</td>
-        <td>
-          <form class="stok-form" data-id="${urun.id}">
-            <input name="adet" type="number" value="${urun.adet}" />
-            <button type="submit">Güncelle</button>
-          </form>
-        </td>
-      `;
+
+      const adHucre = document.createElement("td");
+      if (kritikMi) adHucre.className = "uyari";
+      adHucre.textContent = kritikMi ? `${urun.ad} ⚠️` : urun.ad;
+
+      const adetHucre = document.createElement("td");
+      adetHucre.textContent = urun.adet;
+
+      const esikHucre = document.createElement("td");
+      esikHucre.textContent = urun.kritik_esik;
+
+      const stokHucre = document.createElement("td");
+      const stokForm = document.createElement("form");
+      stokForm.className = "stok-form";
+      stokForm.dataset.id = urun.id;
+      const stokInput = document.createElement("input");
+      stokInput.name = "adet";
+      stokInput.type = "number";
+      stokInput.value = urun.adet;
+      const stokButon = document.createElement("button");
+      stokButon.type = "submit";
+      stokButon.textContent = "Güncelle";
+      stokForm.append(stokInput, stokButon);
+      stokHucre.appendChild(stokForm);
+
+      satir.append(adHucre, adetHucre, esikHucre, stokHucre);
       govdeEl.appendChild(satir);
     }
 
-    uyarilarEl.innerHTML = uyarilar.length
-      ? `<ul>${uyarilar.map((u) => `<li class="uyari">${u.ad}: ${u.adet} adet (kritik eşik: ${u.kritik_esik})</li>`).join("")}</ul>`
-      : `<span class="bos">Kritik seviyede ürün yok.</span>`;
+    uyarilarEl.innerHTML = "";
+    if (uyarilar.length) {
+      const liste = document.createElement("ul");
+      for (const u of uyarilar) {
+        const madde = document.createElement("li");
+        madde.className = "uyari";
+        madde.textContent = `${u.ad}: ${u.adet} adet (kritik eşik: ${u.kritik_esik})`;
+        liste.appendChild(madde);
+      }
+      uyarilarEl.appendChild(liste);
+    } else {
+      const bosSpan = document.createElement("span");
+      bosSpan.className = "bos";
+      bosSpan.textContent = "Kritik seviyede ürün yok.";
+      uyarilarEl.appendChild(bosSpan);
+    }
 
     govdeEl.querySelectorAll(".stok-form").forEach((form) => {
       form.addEventListener("submit", async (e) => {
