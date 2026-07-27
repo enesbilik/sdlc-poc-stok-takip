@@ -37,6 +37,37 @@ test("adet veya kritik_esik sayı değilse 400 döner", async () => {
   assert.equal(res.kod, 400);
 });
 
+test("adet negatifse 400 döner", async () => {
+  const res = sahteCevap();
+  await urunler({ method: "POST", body: { ad: "Kalem", adet: -1, kritik_esik: 3 } }, res);
+  assert.equal(res.kod, 400);
+});
+
+test("kritik_esik negatifse 400 döner", async () => {
+  const res = sahteCevap();
+  await urunler({ method: "POST", body: { ad: "Kalem", adet: 10, kritik_esik: -3 } }, res);
+  assert.equal(res.kod, 400);
+});
+
+test("ad boş (sadece boşluk) ise 400 döner", async () => {
+  const res = sahteCevap();
+  await urunler({ method: "POST", body: { ad: "   ", adet: 10, kritik_esik: 3 } }, res);
+  assert.equal(res.kod, 400);
+});
+
+test("body olmadan POST edilirse 400 döner", async () => {
+  const res = sahteCevap();
+  await urunler({ method: "POST" }, res);
+  assert.equal(res.kod, 400);
+});
+
+test("adet sıfır olarak eklenebilir (sınır durumu)", async () => {
+  const res = sahteCevap();
+  await urunler({ method: "POST", body: { ad: "Kalem", adet: 0, kritik_esik: 3 } }, res);
+  assert.equal(res.kod, 201);
+  assert.equal(res.govde.adet, 0);
+});
+
 test("stok güncelleme adedi değiştirir", async () => {
   const ekleRes = sahteCevap();
   await urunler({ method: "POST", body: { ad: "Silgi", adet: 5, kritik_esik: 2 } }, ekleRes);
@@ -52,6 +83,32 @@ test("olmayan ürün güncellenirse 404 döner", async () => {
   const res = sahteCevap();
   await urunler({ method: "PATCH", body: { id: 999, adet: 1 } }, res);
   assert.equal(res.kod, 404);
+});
+
+test("id belirtilmeden güncellenirse 400 döner", async () => {
+  const res = sahteCevap();
+  await urunler({ method: "PATCH", body: { adet: 1 } }, res);
+  assert.equal(res.kod, 400);
+});
+
+test("güncellemede adet negatifse 400 döner", async () => {
+  const ekleRes = sahteCevap();
+  await urunler({ method: "POST", body: { ad: "Silgi", adet: 5, kritik_esik: 2 } }, ekleRes);
+  const id = ekleRes.govde.id;
+
+  const res = sahteCevap();
+  await urunler({ method: "PATCH", body: { id, adet: -1 } }, res);
+  assert.equal(res.kod, 400);
+});
+
+test("güncellemede adet sayı değilse 400 döner", async () => {
+  const ekleRes = sahteCevap();
+  await urunler({ method: "POST", body: { ad: "Silgi", adet: 5, kritik_esik: 2 } }, ekleRes);
+  const id = ekleRes.govde.id;
+
+  const res = sahteCevap();
+  await urunler({ method: "PATCH", body: { id, adet: "bir" } }, res);
+  assert.equal(res.kod, 400);
 });
 
 test("desteklenmeyen metotta 405 döner", async () => {
