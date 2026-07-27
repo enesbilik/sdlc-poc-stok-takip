@@ -1,7 +1,8 @@
 // lib/depo.mjs'teki urunDepo nesnesinin bellek içi moddaki (DATABASE_URL
-// tanımsızken) davranışını doğrudan test eder. Postgres moduna (dynamic
-// import("pg") ve gerçek bağlantı gerektirir) buradan bilerek girilmiyor;
-// bu POC'de bağımlılıksız çalışan CI için sadece bellek içi mod test edilir.
+// tanımsızken) davranışını doğrudan test eder. Postgres'e özgü kod
+// (havuz(), urunlerTablosunuGarantiEt ve hata kurtarma davranışı) "pg"
+// paketi sahte bir Pool ile değiştirilerek test/depo-postgres.test.mjs
+// içinde ayrıca test edilir.
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { urunDepo, bellekDepo, sorgu, veritabaniVar } from "../lib/depo.mjs";
