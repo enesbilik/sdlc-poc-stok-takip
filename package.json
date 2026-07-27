@@ -9,6 +9,9 @@
     "test": "node --test test/",
     "lint": "eslint ."
   },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
   "devDependencies": {
     "eslint": "^9.17.0"
   }
